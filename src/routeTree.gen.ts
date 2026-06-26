@@ -15,8 +15,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRegisterRouteImport } from './routes/auth.register'
 import { Route as AuthLoginRouteImport } from './routes/auth.login'
 import { Route as AuthForgotRouteImport } from './routes/auth.forgot'
+import { Route as AppProfileRouteImport } from './routes/app.profile'
 import { Route as AppPredictRouteImport } from './routes/app.predict'
+import { Route as AppHistoryRouteImport } from './routes/app.history'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
+import { Route as AppPredictHeartRouteImport } from './routes/app.predict.heart'
+import { Route as AppPredictDiabetesRouteImport } from './routes/app.predict.diabetes'
+import { Route as AppPredictBreastRouteImport } from './routes/app.predict.breast'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -48,9 +53,19 @@ const AuthForgotRoute = AuthForgotRouteImport.update({
   path: '/forgot',
   getParentRoute: () => AuthRoute,
 } as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPredictRoute = AppPredictRouteImport.update({
   id: '/predict',
   path: '/predict',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppHistoryRoute = AppHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDashboardRoute = AppDashboardRouteImport.update({
@@ -58,26 +73,51 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPredictHeartRoute = AppPredictHeartRouteImport.update({
+  id: '/heart',
+  path: '/heart',
+  getParentRoute: () => AppPredictRoute,
+} as any)
+const AppPredictDiabetesRoute = AppPredictDiabetesRouteImport.update({
+  id: '/diabetes',
+  path: '/diabetes',
+  getParentRoute: () => AppPredictRoute,
+} as any)
+const AppPredictBreastRoute = AppPredictBreastRouteImport.update({
+  id: '/breast',
+  path: '/breast',
+  getParentRoute: () => AppPredictRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRouteWithChildren
   '/app/dashboard': typeof AppDashboardRoute
-  '/app/predict': typeof AppPredictRoute
+  '/app/history': typeof AppHistoryRoute
+  '/app/predict': typeof AppPredictRouteWithChildren
+  '/app/profile': typeof AppProfileRoute
   '/auth/forgot': typeof AuthForgotRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
+  '/app/predict/breast': typeof AppPredictBreastRoute
+  '/app/predict/diabetes': typeof AppPredictDiabetesRoute
+  '/app/predict/heart': typeof AppPredictHeartRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRouteWithChildren
   '/app/dashboard': typeof AppDashboardRoute
-  '/app/predict': typeof AppPredictRoute
+  '/app/history': typeof AppHistoryRoute
+  '/app/predict': typeof AppPredictRouteWithChildren
+  '/app/profile': typeof AppProfileRoute
   '/auth/forgot': typeof AuthForgotRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
+  '/app/predict/breast': typeof AppPredictBreastRoute
+  '/app/predict/diabetes': typeof AppPredictDiabetesRoute
+  '/app/predict/heart': typeof AppPredictHeartRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,10 +125,15 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRouteWithChildren
   '/app/dashboard': typeof AppDashboardRoute
-  '/app/predict': typeof AppPredictRoute
+  '/app/history': typeof AppHistoryRoute
+  '/app/predict': typeof AppPredictRouteWithChildren
+  '/app/profile': typeof AppProfileRoute
   '/auth/forgot': typeof AuthForgotRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
+  '/app/predict/breast': typeof AppPredictBreastRoute
+  '/app/predict/diabetes': typeof AppPredictDiabetesRoute
+  '/app/predict/heart': typeof AppPredictHeartRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -97,30 +142,45 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/app/dashboard'
+    | '/app/history'
     | '/app/predict'
+    | '/app/profile'
     | '/auth/forgot'
     | '/auth/login'
     | '/auth/register'
+    | '/app/predict/breast'
+    | '/app/predict/diabetes'
+    | '/app/predict/heart'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/app'
     | '/auth'
     | '/app/dashboard'
+    | '/app/history'
     | '/app/predict'
+    | '/app/profile'
     | '/auth/forgot'
     | '/auth/login'
     | '/auth/register'
+    | '/app/predict/breast'
+    | '/app/predict/diabetes'
+    | '/app/predict/heart'
   id:
     | '__root__'
     | '/'
     | '/app'
     | '/auth'
     | '/app/dashboard'
+    | '/app/history'
     | '/app/predict'
+    | '/app/profile'
     | '/auth/forgot'
     | '/auth/login'
     | '/auth/register'
+    | '/app/predict/breast'
+    | '/app/predict/diabetes'
+    | '/app/predict/heart'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -173,11 +233,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthForgotRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/app/profile': {
+      id: '/app/profile'
+      path: '/profile'
+      fullPath: '/app/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/predict': {
       id: '/app/predict'
       path: '/predict'
       fullPath: '/app/predict'
       preLoaderRoute: typeof AppPredictRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/history': {
+      id: '/app/history'
+      path: '/history'
+      fullPath: '/app/history'
+      preLoaderRoute: typeof AppHistoryRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/dashboard': {
@@ -187,17 +261,58 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/predict/heart': {
+      id: '/app/predict/heart'
+      path: '/heart'
+      fullPath: '/app/predict/heart'
+      preLoaderRoute: typeof AppPredictHeartRouteImport
+      parentRoute: typeof AppPredictRoute
+    }
+    '/app/predict/diabetes': {
+      id: '/app/predict/diabetes'
+      path: '/diabetes'
+      fullPath: '/app/predict/diabetes'
+      preLoaderRoute: typeof AppPredictDiabetesRouteImport
+      parentRoute: typeof AppPredictRoute
+    }
+    '/app/predict/breast': {
+      id: '/app/predict/breast'
+      path: '/breast'
+      fullPath: '/app/predict/breast'
+      preLoaderRoute: typeof AppPredictBreastRouteImport
+      parentRoute: typeof AppPredictRoute
+    }
   }
 }
 
+interface AppPredictRouteChildren {
+  AppPredictBreastRoute: typeof AppPredictBreastRoute
+  AppPredictDiabetesRoute: typeof AppPredictDiabetesRoute
+  AppPredictHeartRoute: typeof AppPredictHeartRoute
+}
+
+const AppPredictRouteChildren: AppPredictRouteChildren = {
+  AppPredictBreastRoute: AppPredictBreastRoute,
+  AppPredictDiabetesRoute: AppPredictDiabetesRoute,
+  AppPredictHeartRoute: AppPredictHeartRoute,
+}
+
+const AppPredictRouteWithChildren = AppPredictRoute._addFileChildren(
+  AppPredictRouteChildren,
+)
+
 interface AppRouteChildren {
   AppDashboardRoute: typeof AppDashboardRoute
-  AppPredictRoute: typeof AppPredictRoute
+  AppHistoryRoute: typeof AppHistoryRoute
+  AppPredictRoute: typeof AppPredictRouteWithChildren
+  AppProfileRoute: typeof AppProfileRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppDashboardRoute: AppDashboardRoute,
-  AppPredictRoute: AppPredictRoute,
+  AppHistoryRoute: AppHistoryRoute,
+  AppPredictRoute: AppPredictRouteWithChildren,
+  AppProfileRoute: AppProfileRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
