@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AuthRegisterRouteImport } from './routes/auth.register'
 import { Route as AuthLoginRouteImport } from './routes/auth.login'
 import { Route as AuthForgotRouteImport } from './routes/auth.forgot'
@@ -19,6 +21,12 @@ import { Route as AppProfileRouteImport } from './routes/app.profile'
 import { Route as AppPredictRouteImport } from './routes/app.predict'
 import { Route as AppHistoryRouteImport } from './routes/app.history'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as AdminTrainRouteImport } from './routes/admin.train'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminReportsRouteImport } from './routes/admin.reports'
+import { Route as AdminPredictionsRouteImport } from './routes/admin.predictions'
+import { Route as AdminDatasetsRouteImport } from './routes/admin.datasets'
 import { Route as AppPredictHeartRouteImport } from './routes/app.predict.heart'
 import { Route as AppPredictDiabetesRouteImport } from './routes/app.predict.diabetes'
 import { Route as AppPredictBreastRouteImport } from './routes/app.predict.breast'
@@ -33,10 +41,20 @@ const AppRoute = AppRouteImport.update({
   path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AuthRegisterRoute = AuthRegisterRouteImport.update({
   id: '/register',
@@ -73,6 +91,36 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTrainRoute = AdminTrainRouteImport.update({
+  id: '/train',
+  path: '/train',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPredictionsRoute = AdminPredictionsRouteImport.update({
+  id: '/predictions',
+  path: '/predictions',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDatasetsRoute = AdminDatasetsRouteImport.update({
+  id: '/datasets',
+  path: '/datasets',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AppPredictHeartRoute = AppPredictHeartRouteImport.update({
   id: '/heart',
   path: '/heart',
@@ -91,8 +139,15 @@ const AppPredictBreastRoute = AppPredictBreastRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRouteWithChildren
+  '/admin/datasets': typeof AdminDatasetsRoute
+  '/admin/predictions': typeof AdminPredictionsRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/train': typeof AdminTrainRoute
+  '/admin/users': typeof AdminUsersRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/history': typeof AppHistoryRoute
   '/app/predict': typeof AppPredictRouteWithChildren
@@ -100,6 +155,7 @@ export interface FileRoutesByFullPath {
   '/auth/forgot': typeof AuthForgotRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
+  '/admin/': typeof AdminIndexRoute
   '/app/predict/breast': typeof AppPredictBreastRoute
   '/app/predict/diabetes': typeof AppPredictDiabetesRoute
   '/app/predict/heart': typeof AppPredictHeartRoute
@@ -108,6 +164,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRouteWithChildren
+  '/admin/datasets': typeof AdminDatasetsRoute
+  '/admin/predictions': typeof AdminPredictionsRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/train': typeof AdminTrainRoute
+  '/admin/users': typeof AdminUsersRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/history': typeof AppHistoryRoute
   '/app/predict': typeof AppPredictRouteWithChildren
@@ -115,6 +177,7 @@ export interface FileRoutesByTo {
   '/auth/forgot': typeof AuthForgotRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
+  '/admin': typeof AdminIndexRoute
   '/app/predict/breast': typeof AppPredictBreastRoute
   '/app/predict/diabetes': typeof AppPredictDiabetesRoute
   '/app/predict/heart': typeof AppPredictHeartRoute
@@ -122,8 +185,15 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRouteWithChildren
+  '/admin/datasets': typeof AdminDatasetsRoute
+  '/admin/predictions': typeof AdminPredictionsRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/train': typeof AdminTrainRoute
+  '/admin/users': typeof AdminUsersRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/history': typeof AppHistoryRoute
   '/app/predict': typeof AppPredictRouteWithChildren
@@ -131,6 +201,7 @@ export interface FileRoutesById {
   '/auth/forgot': typeof AuthForgotRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
+  '/admin/': typeof AdminIndexRoute
   '/app/predict/breast': typeof AppPredictBreastRoute
   '/app/predict/diabetes': typeof AppPredictDiabetesRoute
   '/app/predict/heart': typeof AppPredictHeartRoute
@@ -139,8 +210,15 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/app'
     | '/auth'
+    | '/admin/datasets'
+    | '/admin/predictions'
+    | '/admin/reports'
+    | '/admin/settings'
+    | '/admin/train'
+    | '/admin/users'
     | '/app/dashboard'
     | '/app/history'
     | '/app/predict'
@@ -148,6 +226,7 @@ export interface FileRouteTypes {
     | '/auth/forgot'
     | '/auth/login'
     | '/auth/register'
+    | '/admin/'
     | '/app/predict/breast'
     | '/app/predict/diabetes'
     | '/app/predict/heart'
@@ -156,6 +235,12 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/auth'
+    | '/admin/datasets'
+    | '/admin/predictions'
+    | '/admin/reports'
+    | '/admin/settings'
+    | '/admin/train'
+    | '/admin/users'
     | '/app/dashboard'
     | '/app/history'
     | '/app/predict'
@@ -163,14 +248,22 @@ export interface FileRouteTypes {
     | '/auth/forgot'
     | '/auth/login'
     | '/auth/register'
+    | '/admin'
     | '/app/predict/breast'
     | '/app/predict/diabetes'
     | '/app/predict/heart'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/app'
     | '/auth'
+    | '/admin/datasets'
+    | '/admin/predictions'
+    | '/admin/reports'
+    | '/admin/settings'
+    | '/admin/train'
+    | '/admin/users'
     | '/app/dashboard'
     | '/app/history'
     | '/app/predict'
@@ -178,6 +271,7 @@ export interface FileRouteTypes {
     | '/auth/forgot'
     | '/auth/login'
     | '/auth/register'
+    | '/admin/'
     | '/app/predict/breast'
     | '/app/predict/diabetes'
     | '/app/predict/heart'
@@ -185,6 +279,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AppRoute: typeof AppRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
 }
@@ -205,12 +300,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/auth/register': {
       id: '/auth/register'
@@ -261,6 +370,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardRouteImport
       parentRoute: typeof AppRoute
     }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/train': {
+      id: '/admin/train'
+      path: '/train'
+      fullPath: '/admin/train'
+      preLoaderRoute: typeof AdminTrainRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/predictions': {
+      id: '/admin/predictions'
+      path: '/predictions'
+      fullPath: '/admin/predictions'
+      preLoaderRoute: typeof AdminPredictionsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/datasets': {
+      id: '/admin/datasets'
+      path: '/datasets'
+      fullPath: '/admin/datasets'
+      preLoaderRoute: typeof AdminDatasetsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/app/predict/heart': {
       id: '/app/predict/heart'
       path: '/heart'
@@ -284,6 +435,28 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AdminRouteChildren {
+  AdminDatasetsRoute: typeof AdminDatasetsRoute
+  AdminPredictionsRoute: typeof AdminPredictionsRoute
+  AdminReportsRoute: typeof AdminReportsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminTrainRoute: typeof AdminTrainRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminDatasetsRoute: AdminDatasetsRoute,
+  AdminPredictionsRoute: AdminPredictionsRoute,
+  AdminReportsRoute: AdminReportsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminTrainRoute: AdminTrainRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppPredictRouteChildren {
   AppPredictBreastRoute: typeof AppPredictBreastRoute
@@ -333,6 +506,7 @@ const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   AppRoute: AppRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
 }
